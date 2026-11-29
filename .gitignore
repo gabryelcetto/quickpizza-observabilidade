@@ -1,1 +1,5 @@
 .env
+
+# JMeter: log e relatório HTML são regeráveis (o plano .jmx e o resultados.jtl ficam no Git)
+jmeter.log
+jmeter/resultados/*/relatorio-html/

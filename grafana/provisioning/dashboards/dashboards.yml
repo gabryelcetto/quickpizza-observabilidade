@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: QuickPizza
+    type: file
+    folder: QuickPizza          # pasta no Grafana (evita conflito com o dashboard manual)
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/provisioning/dashboards   # lê os .json desta pasta

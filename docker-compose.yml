@@ -31,7 +31,7 @@ services:
       - monitoramento
 
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v3.16.0
     container_name: prometheus
     ports:
       - "9090:9090"
@@ -45,7 +45,7 @@ services:
       - cadvisor
 
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:13.3.2
     container_name: grafana
     ports:
       - "3000:3000"
@@ -56,13 +56,14 @@ services:
     volumes:
       - grafana_data:/var/lib/grafana
       - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
     networks:
       - monitoramento
     depends_on:
       - prometheus
 
   uptime-kuma:
-    image: louislam/uptime-kuma:1
+    image: louislam/uptime-kuma:2
     container_name: uptime-kuma
     ports:
       - "3001:3001"
