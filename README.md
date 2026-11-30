@@ -56,6 +56,10 @@ Comandos úteis:
 > **não**: o monitor e o Discord são configurados uma vez pela interface (veja a seção própria),
 > porque o webhook é secreto e não pode ficar no repositório.
 
+> **Apresentando em outra máquina?** O Git leva tudo, **menos** a configuração do Uptime Kuma (conta, monitor e
+> webhooks, que ficam no volume Docker) e a instalação do JMeter. O passo a passo para refazer isso está em
+> [docs/roteiro-demonstracao.md](docs/roteiro-demonstracao.md), e o JMeter instala com `bash scripts/instalar-jmeter.sh`.
+
 ## Arquitetura
 
 ```mermaid
@@ -196,7 +200,7 @@ o histórico mostra as duas mudanças de estado; o uptime do container no Grafan
 
 ### Cenário 3 — Teste de carga com Apache JMeter
 
-**Instalação** (fora do repositório; exige Java instalado):
+**Instalação** (fora do repositório; exige Java instalado). Atalho: `bash scripts/instalar-jmeter.sh`. Passo a passo manual:
 ```bash
 mkdir -p ~/tools/jmeter-download && cd ~/tools/jmeter-download
 curl -O https://downloads.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz
